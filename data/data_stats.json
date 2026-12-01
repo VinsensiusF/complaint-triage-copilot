@@ -1,0 +1,7 @@
+{
+  "complaints_with_narrative": 10002,
+  "after_min_words": 9522,
+  "duplicates_removed": 648,
+  "duplicate_rate": 0.0681,
+  "sample_size": 7661
+}
