@@ -1,0 +1,349 @@
+{
+  "data": {
+    "complaints_with_narrative": 10002,
+    "after_min_words": 9522,
+    "duplicates_removed": 648,
+    "duplicate_rate": 0.0681,
+    "sample_size": 7661,
+    "extra_train_by_team": {
+      "Vehicle loan": 2606,
+      "Mortgage": 2427,
+      "Money transfer": 2400,
+      "Credit card": 1596,
+      "Bank account": 1443,
+      "Debt collection": 1400
+    },
+    "train_size": 18000,
+    "test_size": 1533
+  },
+  "routing": {
+    "Majority baseline": {
+      "accuracy": 0.254,
+      "precision": 0.042,
+      "recall": 0.167,
+      "f1": 0.067
+    },
+    "Word2Vec + LogReg": {
+      "accuracy": 0.817,
+      "precision": 0.801,
+      "recall": 0.832,
+      "f1": 0.812
+    },
+    "TF-IDF + LogReg": {
+      "accuracy": 0.858,
+      "precision": 0.84,
+      "recall": 0.866,
+      "f1": 0.85
+    }
+  },
+  "auto_routing": {
+    "target_accuracy": 0.9,
+    "threshold": 0.55,
+    "coverage": 0.88,
+    "accuracy": 0.906
+  },
+  "learning_curve": {
+    "n_train": [
+      1000,
+      2000,
+      3000,
+      4000,
+      5000,
+      6000,
+      7000,
+      8000,
+      9000,
+      10000,
+      11000,
+      12000,
+      13000,
+      14000,
+      15000,
+      16000,
+      17000,
+      18000
+    ],
+    "accuracy": [
+      0.813,
+      0.83,
+      0.836,
+      0.845,
+      0.844,
+      0.848,
+      0.849,
+      0.853,
+      0.855,
+      0.856,
+      0.857,
+      0.855,
+      0.858,
+      0.862,
+      0.86,
+      0.86,
+      0.859,
+      0.858
+    ],
+    "macro_f1": [
+      0.805,
+      0.824,
+      0.831,
+      0.838,
+      0.839,
+      0.842,
+      0.844,
+      0.848,
+      0.849,
+      0.851,
+      0.851,
+      0.85,
+      0.852,
+      0.856,
+      0.853,
+      0.852,
+      0.852,
+      0.85
+    ],
+    "best_n_train": 14000,
+    "gain_half_to_full_pts": 0.2,
+    "per_team_recall_gain": {
+      "Bank account": 0.0,
+      "Credit card": 0.009,
+      "Debt collection": -0.008,
+      "Money transfer": 0.0,
+      "Mortgage": -0.007,
+      "Vehicle loan": 0.01
+    }
+  },
+  "before_after_extra_data": {
+    "July only": {
+      "n_train": 6128,
+      "accuracy": 0.865,
+      "macro_f1": 0.856,
+      "recall Bank account": 0.859,
+      "recall Credit card": 0.886,
+      "recall Debt collection": 0.945,
+      "recall Money transfer": 0.627,
+      "recall Mortgage": 0.903,
+      "recall Vehicle loan": 0.798
+    },
+    "July + extra months": {
+      "n_train": 18000,
+      "accuracy": 0.858,
+      "macro_f1": 0.85,
+      "recall Bank account": 0.761,
+      "recall Credit card": 0.892,
+      "recall Debt collection": 0.908,
+      "recall Money transfer": 0.767,
+      "recall Mortgage": 0.951,
+      "recall Vehicle loan": 0.919
+    }
+  },
+  "lda": {
+    "best_k": 15,
+    "coherence_c_v": 0.471,
+    "nmi_vs_issue": 0.245,
+    "nmi_shuffled_baseline": 0.007,
+    "topics": {
+      "0": "Loan payment confusion",
+      "1": "Credit report inaccuracies",
+      "2": "Mortgage escrow issues",
+      "3": "Chargeback transaction dispute",
+      "4": "Refund and returns",
+      "5": "Debt collection validation",
+      "6": "App account blocked",
+      "7": "Unauthorized bank fraud",
+      "8": "Documentation request review",
+      "9": "Late fee and balance",
+      "10": "Bank communication issues",
+      "11": "Vehicle repossession and title",
+      "12": "Financial hardship review",
+      "13": "Check and transfer issue",
+      "14": "Regulatory violation complaint"
+    }
+  },
+  "retrieval": {
+    "Random": {
+      "P@5 same product": 0.17,
+      "P@5 same issue": 0.044
+    },
+    "Word2Vec": {
+      "P@5 same product": 0.698,
+      "P@5 same issue": 0.364
+    },
+    "Sentence-BERT + FAISS": {
+      "P@5 same product": 0.745,
+      "P@5 same issue": 0.382
+    }
+  },
+  "llm_issue": {
+    "n": 102,
+    "llm_issue_accuracy": 0.422,
+    "knn_vote_baseline": 0.333,
+    "llm_issue_acc_when_routed_correctly": 0.538
+  },
+  "llm_judge": {
+    "groundedness": 4.82,
+    "relevance": 4.46,
+    "tone": 4.93,
+    "pass_rate": 0.833,
+    "judge_version": "rubric3",
+    "judge_effort": "low",
+    "flags": {
+      "burden_shift": 8,
+      "wrong_or_invented_facts": 3,
+      "invented_promise": 0,
+      "no_real_action": 4
+    },
+    "main_request_missed": 0,
+    "n_drafts": 102,
+    "n_human_test": 102
+  },
+  "judge_test_set": {
+    "n_labeled": 102,
+    "agree_count": "84/102",
+    "accuracy": 0.824,
+    "precision_pass": 0.882,
+    "recall_pass": 0.904,
+    "f1_pass": 0.893,
+    "bad_drafts_caught": 0.474,
+    "cohen_kappa": 0.393,
+    "confusion": {
+      "both_pass": 75,
+      "both_fail": 9,
+      "judge_pass_human_fail": 10,
+      "judge_fail_human_pass": 8
+    },
+    "human_pass_rate": 0.814,
+    "judge_pass_rate_same_drafts": 0.833,
+    "groundedness_mae": 0.48
+  },
+  "judge_threshold": {
+    "target_good_pass": 0.9,
+    "threshold": 101,
+    "rule only \u00b7 part 1 (used to choose T)": {
+      "bad caught": "3/10",
+      "bad caught %": 0.3,
+      "good passed": "35/40",
+      "good passed %": 0.875,
+      "agreement": "38/50",
+      "kappa": 0.189
+    },
+    "rule + risk < 101 \u00b7 part 1 (used to choose T)": {
+      "bad caught": "3/10",
+      "bad caught %": 0.3,
+      "good passed": "35/40",
+      "good passed %": 0.875,
+      "agreement": "38/50",
+      "kappa": 0.189
+    },
+    "rule only \u00b7 part 2 (held-out, headline)": {
+      "bad caught": "6/9",
+      "bad caught %": 0.667,
+      "good passed": "40/43",
+      "good passed %": 0.93,
+      "agreement": "46/52",
+      "kappa": 0.597
+    },
+    "rule + risk < 101 \u00b7 part 2 (held-out, headline)": {
+      "bad caught": "6/9",
+      "bad caught %": 0.667,
+      "good passed": "40/43",
+      "good passed %": 0.93,
+      "agreement": "46/52",
+      "kappa": 0.597
+    },
+    "rule only \u00b7 all labelled": {
+      "bad caught": "9/19",
+      "bad caught %": 0.474,
+      "good passed": "75/83",
+      "good passed %": 0.904,
+      "agreement": "84/102",
+      "kappa": 0.393
+    },
+    "rule + risk < 101 \u00b7 all labelled": {
+      "bad caught": "9/19",
+      "bad caught %": 0.474,
+      "good passed": "75/83",
+      "good passed %": 0.904,
+      "agreement": "84/102",
+      "kappa": 0.393
+    }
+  },
+  "fresh_test": {
+    "n": 54,
+    "human_pass_rate": 0.778,
+    "original_judge": {
+      "agreement": "41/54 (76%)",
+      "bad drafts caught": "0/12 (0%)",
+      "good drafts passed": "41/42 (98%)",
+      "judge pass rate": "98%",
+      "kappa": -0.035
+    },
+    "fixed_judge": {
+      "agreement": "41/54 (76%)",
+      "bad drafts caught": "5/12 (42%)",
+      "good drafts passed": "36/42 (86%)",
+      "judge pass rate": "80%",
+      "kappa": 0.282
+    }
+  },
+  "prompt_v2_experiment": {
+    "n": 18,
+    "v1: current prompt": {
+      "outside-voice drafts": "10/18",
+      "hedging words ('allegedly', 'you believe')": "3/18",
+      "judge pass rate": 0.944,
+      "groundedness": 4.78,
+      "relevance": 4.56,
+      "tone": 5.0,
+      "average words": 98
+    },
+    "v2: bank-specific prompt": {
+      "outside-voice drafts": "1/18",
+      "hedging words ('allegedly', 'you believe')": "3/18",
+      "judge pass rate": 0.722,
+      "groundedness": 4.83,
+      "relevance": 4.11,
+      "tone": 4.61,
+      "average words": 104
+    }
+  },
+  "nli_fact_check": {
+    "LLM judge only \u00b7 part 2 (held-out)": {
+      "bad caught": "6/9",
+      "good passed": "40/43",
+      "agreement": "46/52",
+      "kappa": 0.597
+    },
+    "NLI fact check only \u00b7 part 2 (held-out)": {
+      "bad caught": "5/9",
+      "good passed": "32/43",
+      "agreement": "37/52",
+      "kappa": 0.229
+    },
+    "judge AND fact check \u00b7 part 2 (held-out)": {
+      "bad caught": "8/9",
+      "good passed": "30/43",
+      "agreement": "38/52",
+      "kappa": 0.384
+    },
+    "LLM judge only \u00b7 all 102": {
+      "bad caught": "9/19",
+      "good passed": "75/83",
+      "agreement": "84/102",
+      "kappa": 0.393
+    },
+    "NLI fact check only \u00b7 all 102": {
+      "bad caught": "5/19",
+      "good passed": "66/83",
+      "agreement": "71/102",
+      "kappa": 0.055
+    },
+    "judge AND fact check \u00b7 all 102": {
+      "bad caught": "11/19",
+      "good passed": "59/83",
+      "agreement": "70/102",
+      "kappa": 0.219
+    }
+  }
+}
